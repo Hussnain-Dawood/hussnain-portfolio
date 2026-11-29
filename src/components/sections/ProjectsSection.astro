@@ -37,7 +37,7 @@ const projects = [
     description:
       'End-to-end freelancing marketplace connecting clients and freelancers. Features service listings, messaging, and profile management. Gained 1,000+ users within its first month of launch.',
     tags: ['HTML', 'CSS', 'JavaScript', 'PHP'],
-    highlight: '100+ users in month 1',
+    highlight: '1,000+ users in month 1',
     highlightIcon: '🚀',
     type: 'Full Stack',
     emoji: '💼',
@@ -83,6 +83,39 @@ const projects = [
                 <span class="tag">{tag}</span>
               ))}
             </div>
+
+            {(project.videoUrl || project.codeUrl) && (
+              <div class="project-card__links">
+                {project.videoUrl && (
+                  <a
+                    class="project-link project-link--demo"
+                    href={project.videoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Watch the ${project.title} demo video (opens in a new tab)`}
+                  >
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                    Watch demo
+                  </a>
+                )}
+                {project.codeUrl && (
+                  <a
+                    class="project-link project-link--code"
+                    href={project.codeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`View the ${project.title} source code on GitHub (opens in a new tab)`}
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M16 18l6-6-6-6M8 6l-6 6 6 6" />
+                    </svg>
+                    View code
+                  </a>
+                )}
+              </div>
+            )}
           </div>
         </article>
       ))}
@@ -171,8 +204,6 @@ const projects = [
     max-width: none;
   }
 
-  .project-card__bottom {}
-
   .project-card__highlight {
     display: inline-flex;
     align-items: center;
@@ -209,6 +240,59 @@ const projects = [
     background: var(--color-primary-muted);
     color: var(--color-primary);
     border-color: var(--color-primary-light);
+  }
+
+  /* Demo / code links */
+  .project-card__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-3);
+    margin-top: var(--sp-5, 1.25rem);
+    padding-top: var(--sp-4);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: var(--r-full);
+    border: 1px solid var(--color-primary);
+    transition: all var(--t-fast);
+  }
+
+  .project-link svg {
+    width: 15px;
+    height: 15px;
+    flex: none;
+  }
+
+  .project-link--demo {
+    background: var(--color-primary);
+    color: var(--color-white);
+  }
+
+  .project-link--demo:hover {
+    background: var(--color-primary-light);
+    border-color: var(--color-primary-light);
+  }
+
+  .project-link--code {
+    background: transparent;
+    color: var(--color-primary);
+  }
+
+  .project-link--code:hover {
+    background: var(--color-primary-muted);
+  }
+
+  .project-link:focus-visible {
+    outline: 3px solid var(--color-primary-light);
+    outline-offset: 2px;
   }
 
   @media (max-width: 768px) {
