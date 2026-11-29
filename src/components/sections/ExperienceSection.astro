@@ -1,19 +1,22 @@
+
 ---
 const experiences = [
   {
-  period: 'Four Events',
-  role: 'Hackathon Participant',
-  company: 'CodeSprint LA · HEC Generative AI · AI Infra Summit · Web Data Unlocked',
-  type: 'Hackathons',
-  description:
-    'Competed in four hackathons, including the HEC Generative AI Hackathon, working with international teammates under tight deadlines. Built AI-integrated and web-based solutions, taking ideas from concept to a working prototype.',
-  tags: ['Generative AI', 'LLM APIs', 'Teamwork', 'Rapid Prototyping'],
-  icon: '🏆',
+    period: 'Four Events',
+    role: 'Hackathon Participant',
+    company: 'CodeSprint LA · HEC Generative AI · AI Infra Summit · Web Data Unlocked',
+    companyUrl: '', // Add a URL if needed
+    type: 'Hackathons',
+    description:
+      'Competed in four hackathons, including the HEC Generative AI Hackathon, working with international teammates under tight deadlines. Built AI-integrated and web-based solutions, taking ideas from concept to a working prototype.',
+    tags: ['Generative AI', 'LLM APIs', 'Teamwork', 'Rapid Prototyping'],
+    icon: '🏆',
   },
-   {
+  {
     period: 'Jul – Sep 2026',
     role: 'Python & AI Integration Intern',
     company: 'Suffa Tech',
+    companyUrl: '', // Add company URL here
     type: 'Internship',
     description:
       'Built AI agent workflows and customer service chatbots in Python using LangChain and LLM APIs. Developed REST APIs to bring these AI features into web applications. Also did data analysis with pandas and NumPy and trained predictive models with scikit-learn, TensorFlow, and PyTorch.',
@@ -24,6 +27,7 @@ const experiences = [
     period: 'Jan – Mar 2026',
     role: 'Product Builder Intern',
     company: 'insite Life Ltd (UK)',
+    companyUrl: '', // Add company URL here
     type: 'Internship',
     description:
       'Completed a 10-week programme that follows a software product from first idea to market testing, with weekly tasks reviewed by the product team. Gathered user feedback and turned it into practical improvements. Shared ideas on features and product direction with the Product Lab Community.',
@@ -33,7 +37,8 @@ const experiences = [
   {
     period: 'Jul – Aug 2025',
     role: 'MERN Stack Intern',
-    company: '<a href="https://lnkd.in/p/dMVQNAFu" target="_blank" rel="noopener noreferrer">Octalogicx Pvt. Ltd.</a>',
+    company: 'Octalogicx Pvt. Ltd.',
+    companyUrl: 'https://lnkd.in/p/dMVQNAFu',
     type: 'Internship',
     description:
       'Developed and maintained full-stack web features using MongoDB, Express.js, React, and Node.js. Collaborated with senior engineers on API design, improved code quality through reviews, and shipped production-ready modules within tight deadlines.',
@@ -44,10 +49,11 @@ const experiences = [
     period: 'Jan – Feb 2025',
     role: 'Web Design & Digital Marketing Intern',
     company: 'S4 Digital',
+    companyUrl: '', // Add company URL here
     type: 'Internship',
     description:
       'Helped design and launch the company website using WordPress (Elementor) and Shopify. Handled keyword research, on-page SEO, and backlink building, which lifted search impressions by 30%. Supported Meta lead generation campaigns and tracked results with Google Search Console and Analytics.',
-    tags: ['WordPress', 'Shopify', 'Analytics', 'Social Media','Programmatic SEO'],
+    tags: ['WordPress', 'Shopify', 'Analytics', 'Social Media', 'Programmatic SEO'],
     icon: '📊',
   },
 ];
@@ -63,28 +69,53 @@ const experiences = [
 
     <div class="timeline">
       {experiences.map((exp, i) => (
-        <div class="timeline__item" data-animate data-animate-delay={String(i + 1)}>
+        <div
+          class="timeline__item"
+          data-animate
+          data-animate-delay={String(i + 1)}
+        >
           <div class="timeline__line-wrap" aria-hidden="true">
             <div class="timeline__dot">
               <span class="timeline__dot-icon">{exp.icon}</span>
             </div>
-            {i < experiences.length - 1 && <div class="timeline__connector"></div>}
+
+            {i < experiences.length - 1 && (
+              <div class="timeline__connector"></div>
+            )}
           </div>
 
           <div class="timeline__card">
             <div class="timeline__card-head">
               <div>
                 <span class="timeline__period">{exp.period}</span>
+
                 <h3 class="timeline__role">{exp.role}</h3>
-                <p class="timeline__company">{exp.company}</p>
+
+                <p class="timeline__company">
+                  {exp.companyUrl ? (
+                    <a
+                      href={exp.companyUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="company-link"
+                      aria-label={`Visit ${exp.company} (opens in a new tab)`}
+                    >
+                      {exp.company}
+                      <span class="company-link__icon" aria-hidden="true">↗</span>
+                    </a>
+                  ) : (
+                    exp.company
+                  )}
+                </p>
               </div>
+
               <span class="timeline__badge">{exp.type}</span>
             </div>
 
             <p class="timeline__desc">{exp.description}</p>
 
             <div class="timeline__tags">
-              {exp.tags.map(tag => (
+              {exp.tags.map((tag) => (
                 <span class="tag">{tag}</span>
               ))}
             </div>
@@ -148,7 +179,7 @@ const experiences = [
     margin: var(--sp-2) 0;
   }
 
-  /* Card */
+  /* Experience card */
   .timeline__card {
     background: var(--color-white);
     border: 1px solid var(--color-border);
@@ -197,6 +228,37 @@ const experiences = [
     max-width: none;
   }
 
+  /* Company links */
+  .company-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--color-text-muted);
+    text-decoration: none;
+    transition: color var(--t-fast);
+  }
+
+  .company-link:hover {
+    color: var(--color-primary);
+    text-decoration: underline;
+  }
+
+  .company-link:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 4px;
+    border-radius: 3px;
+  }
+
+  .company-link__icon {
+    font-size: 0.85em;
+    opacity: 0.7;
+    transition: transform var(--t-fast);
+  }
+
+  .company-link:hover .company-link__icon {
+    transform: translate(2px, -2px);
+  }
+
   .timeline__badge {
     flex-shrink: 0;
     font-size: var(--text-xs);
@@ -216,13 +278,13 @@ const experiences = [
     max-width: 60ch;
   }
 
+  /* Skill tags */
   .timeline__tags {
     display: flex;
     flex-wrap: wrap;
     gap: var(--sp-2);
   }
 
-  /* Generic tag chip */
   .tag {
     display: inline-block;
     font-size: var(--text-xs);
@@ -232,7 +294,8 @@ const experiences = [
     border: 1px solid var(--color-border);
     padding: 0.25rem 0.6rem;
     border-radius: var(--r-full);
-    transition: background var(--t-fast), color var(--t-fast), border-color var(--t-fast);
+    transition: background var(--t-fast), color var(--t-fast),
+      border-color var(--t-fast);
   }
 
   .tag:hover {
@@ -241,6 +304,7 @@ const experiences = [
     border-color: var(--color-primary-light);
   }
 
+  /* Responsive */
   @media (max-width: 600px) {
     .timeline__item {
       grid-template-columns: 40px 1fr;
