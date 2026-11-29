@@ -1,4 +1,3 @@
-
 ---
 const experiences = [
   {
@@ -118,7 +117,7 @@ const experiences = [
                       target="_blank"
                       rel="noopener noreferrer"
                       class="company-link"
-                      aria-label={`Visit ${exp.company}`}
+                      aria-label={`Visit ${exp.company} (opens in new tab)`}
                     >
                       <span class="company-link__name">
                         {exp.company}
@@ -252,6 +251,10 @@ const experiences = [
       box-shadow var(--t-base),
       transform var(--t-base),
       border-color var(--t-base);
+  }
+
+  .timeline__item:last-child .timeline__card {
+    margin-bottom: 0;
   }
 
   .timeline__card:hover {
