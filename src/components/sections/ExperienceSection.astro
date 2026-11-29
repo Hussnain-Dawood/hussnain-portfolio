@@ -5,7 +5,7 @@ const experiences = [
     period: 'Four Events',
     role: 'Hackathon Participant',
     company: 'CodeSprint LA · HEC Generative AI · AI Infra Summit · Web Data Unlocked',
-    companyUrl: '', // Add a URL if needed
+    companyUrl: '',
     type: 'Hackathons',
     description:
       'Competed in four hackathons, including the HEC Generative AI Hackathon, working with international teammates under tight deadlines. Built AI-integrated and web-based solutions, taking ideas from concept to a working prototype.',
@@ -16,7 +16,7 @@ const experiences = [
     period: 'Jul – Sep 2026',
     role: 'Python & AI Integration Intern',
     company: 'Suffa Tech',
-    companyUrl: '', // Add company URL here
+    companyUrl: '',
     type: 'Internship',
     description:
       'Built AI agent workflows and customer service chatbots in Python using LangChain and LLM APIs. Developed REST APIs to bring these AI features into web applications. Also did data analysis with pandas and NumPy and trained predictive models with scikit-learn, TensorFlow, and PyTorch.',
@@ -27,7 +27,7 @@ const experiences = [
     period: 'Jan – Mar 2026',
     role: 'Product Builder Intern',
     company: 'insite Life Ltd (UK)',
-    companyUrl: '', // Add company URL here
+    companyUrl: '',
     type: 'Internship',
     description:
       'Completed a 10-week programme that follows a software product from first idea to market testing, with weekly tasks reviewed by the product team. Gathered user feedback and turned it into practical improvements. Shared ideas on features and product direction with the Product Lab Community.',
@@ -49,7 +49,7 @@ const experiences = [
     period: 'Jan – Feb 2025',
     role: 'Web Design & Digital Marketing Intern',
     company: 'S4 Digital',
-    companyUrl: '', // Add company URL here
+    companyUrl: '',
     type: 'Internship',
     description:
       'Helped design and launch the company website using WordPress (Elementor) and Shopify. Handled keyword research, on-page SEO, and backlink building, which lifted search impressions by 30%. Supported Meta lead generation campaigns and tracked results with Google Search Console and Analytics.',
@@ -59,21 +59,31 @@ const experiences = [
 ];
 ---
 
-<section class="experience section section--alt" id="experience" aria-label="Work experience">
+<section
+  class="experience section section--alt"
+  id="experience"
+  aria-label="Work experience"
+>
   <div class="container">
+
     <div class="section-header" data-animate>
       <span class="section-label">&#47;&#47; career</span>
       <h2 class="section-title">Experience</h2>
-      <p class="section-subtitle">The roles and projects that shaped my skills.</p>
+      <p class="section-subtitle">
+        The roles and projects that shaped my skills.
+      </p>
     </div>
 
     <div class="timeline">
+
       {experiences.map((exp, i) => (
         <div
           class="timeline__item"
           data-animate
           data-animate-delay={String(i + 1)}
         >
+
+          <!-- Timeline icon and connector -->
           <div class="timeline__line-wrap" aria-hidden="true">
             <div class="timeline__dot">
               <span class="timeline__dot-icon">{exp.icon}</span>
@@ -84,55 +94,100 @@ const experiences = [
             )}
           </div>
 
+          <!-- Experience card -->
           <div class="timeline__card">
+
             <div class="timeline__card-head">
-              <div>
-                <span class="timeline__period">{exp.period}</span>
 
-                <h3 class="timeline__role">{exp.role}</h3>
+              <div class="timeline__card-info">
 
+                <span class="timeline__period">
+                  {exp.period}
+                </span>
+
+                <h3 class="timeline__role">
+                  {exp.role}
+                </h3>
+
+                <!-- Company name with optional external link -->
                 <p class="timeline__company">
+
                   {exp.companyUrl ? (
                     <a
                       href={exp.companyUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       class="company-link"
-                      aria-label={`Visit ${exp.company} (opens in a new tab)`}
+                      aria-label={`Visit ${exp.company}`}
                     >
-                      {exp.company}
-                      <span class="company-link__icon" aria-hidden="true">↗</span>
+                      <span class="company-link__name">
+                        {exp.company}
+                      </span>
+
+                      <span
+                        class="company-link__icon"
+                        aria-hidden="true"
+                      >
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="13"
+                          height="13"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <path d="M7 17 17 7" />
+                          <path d="M7 7h10v10" />
+                        </svg>
+                      </span>
                     </a>
                   ) : (
-                    exp.company
+                    <span>{exp.company}</span>
                   )}
+
                 </p>
+
               </div>
 
-              <span class="timeline__badge">{exp.type}</span>
+              <span class="timeline__badge">
+                {exp.type}
+              </span>
+
             </div>
 
-            <p class="timeline__desc">{exp.description}</p>
+            <!-- Description -->
+            <p class="timeline__desc">
+              {exp.description}
+            </p>
 
+            <!-- Technology tags -->
             <div class="timeline__tags">
               {exp.tags.map((tag) => (
                 <span class="tag">{tag}</span>
               ))}
             </div>
+
           </div>
         </div>
       ))}
+
     </div>
   </div>
 </section>
 
 <style>
-  /* Timeline layout */
+  /* ==============================
+     TIMELINE LAYOUT
+  ============================== */
+
   .timeline {
     display: flex;
     flex-direction: column;
     gap: 0;
-    max-width: 800px;
+    max-width: 1000px;
     margin: 0 auto;
   }
 
@@ -142,7 +197,10 @@ const experiences = [
     gap: var(--sp-6);
   }
 
-  /* Left column: dot + connector */
+  /* ==============================
+     TIMELINE ICON AND CONNECTOR
+  ============================== */
+
   .timeline__line-wrap {
     display: flex;
     flex-direction: column;
@@ -179,7 +237,10 @@ const experiences = [
     margin: var(--sp-2) 0;
   }
 
-  /* Experience card */
+  /* ==============================
+     EXPERIENCE CARD
+  ============================== */
+
   .timeline__card {
     background: var(--color-white);
     border: 1px solid var(--color-border);
@@ -187,7 +248,10 @@ const experiences = [
     padding: var(--sp-6) var(--sp-8);
     margin-bottom: var(--sp-8);
     box-shadow: var(--shadow-sm);
-    transition: box-shadow var(--t-base), transform var(--t-base);
+    transition:
+      box-shadow var(--t-base),
+      transform var(--t-base),
+      border-color var(--t-base);
   }
 
   .timeline__card:hover {
@@ -205,6 +269,14 @@ const experiences = [
     flex-wrap: wrap;
   }
 
+  .timeline__card-info {
+    min-width: 0;
+  }
+
+  /* ==============================
+     PERIOD
+  ============================== */
+
   .timeline__period {
     display: inline-block;
     font-family: var(--font-mono);
@@ -214,6 +286,10 @@ const experiences = [
     margin-bottom: var(--sp-1);
   }
 
+  /* ==============================
+     ROLE
+  ============================== */
+
   .timeline__role {
     font-size: var(--text-xl);
     font-weight: 700;
@@ -221,43 +297,82 @@ const experiences = [
     margin-bottom: var(--sp-1);
   }
 
+  /* ==============================
+     COMPANY NAME
+  ============================== */
+
   .timeline__company {
     font-size: var(--text-sm);
     color: var(--color-text-muted);
     font-weight: 500;
     max-width: none;
+    margin: 0;
   }
 
-  /* Company links */
+  /* Company link */
+
   .company-link {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-    color: var(--color-text-muted);
+    gap: 8px;
+    width: fit-content;
+    max-width: 100%;
+    color: var(--color-primary);
+    font-weight: 600;
     text-decoration: none;
     transition: color var(--t-fast);
   }
 
-  .company-link:hover {
-    color: var(--color-primary);
+  .company-link__name {
     text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 4px;
+    transition: text-decoration-color var(--t-fast);
   }
 
-  .company-link:focus-visible {
-    outline: 2px solid var(--color-primary);
-    outline-offset: 4px;
-    border-radius: 3px;
+  .company-link:hover {
+    color: var(--color-text);
   }
+
+  .company-link:hover .company-link__name {
+    text-decoration-color: var(--color-primary);
+  }
+
+  /* External link icon */
 
   .company-link__icon {
-    font-size: 0.85em;
-    opacity: 0.7;
-    transition: transform var(--t-fast);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 23px;
+    height: 23px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--color-primary-muted);
+    color: var(--color-primary);
+    transition:
+      transform var(--t-fast),
+      background var(--t-fast),
+      color var(--t-fast);
   }
 
   .company-link:hover .company-link__icon {
     transform: translate(2px, -2px);
+    background: var(--color-primary);
+    color: white;
   }
+
+  /* Keyboard accessibility */
+
+  .company-link:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+
+  /* ==============================
+     EXPERIENCE BADGE
+  ============================== */
 
   .timeline__badge {
     flex-shrink: 0;
@@ -270,15 +385,22 @@ const experiences = [
     letter-spacing: 0.03em;
   }
 
+  /* ==============================
+     DESCRIPTION
+  ============================== */
+
   .timeline__desc {
     font-size: var(--text-sm);
     color: var(--color-text-muted);
     line-height: 1.75;
     margin-bottom: var(--sp-5);
-    max-width: 60ch;
+    max-width: 65ch;
   }
 
-  /* Skill tags */
+  /* ==============================
+     TECHNOLOGY TAGS
+  ============================== */
+
   .timeline__tags {
     display: flex;
     flex-wrap: wrap;
@@ -294,7 +416,9 @@ const experiences = [
     border: 1px solid var(--color-border);
     padding: 0.25rem 0.6rem;
     border-radius: var(--r-full);
-    transition: background var(--t-fast), color var(--t-fast),
+    transition:
+      background var(--t-fast),
+      color var(--t-fast),
       border-color var(--t-fast);
   }
 
@@ -304,8 +428,12 @@ const experiences = [
     border-color: var(--color-primary-light);
   }
 
-  /* Responsive */
+  /* ==============================
+     RESPONSIVE DESIGN
+  ============================== */
+
   @media (max-width: 600px) {
+
     .timeline__item {
       grid-template-columns: 40px 1fr;
       gap: var(--sp-4);
@@ -320,5 +448,18 @@ const experiences = [
     .timeline__card {
       padding: var(--sp-5);
     }
+
+    .timeline__card-head {
+      gap: var(--sp-3);
+    }
+
+    .timeline__role {
+      font-size: var(--text-lg);
+    }
+
+    .timeline__badge {
+      font-size: 0.7rem;
+    }
+
   }
 </style>
